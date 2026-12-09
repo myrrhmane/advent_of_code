@@ -1,7 +1,7 @@
 
 
 barcodes = open("day04/input.txt").read().split("\n")
-# barcodes = ["".join([barcode for barcode in barcodes])] #for part 2
+barcodes = ["".join([barcode for barcode in barcodes])] #for part 2
 
 total_score = 0
 
@@ -33,7 +33,7 @@ for barcode in barcodes:
                 valid = False
         if valid and length < score:
             score = length
-            # print("\t",length)
+            print("\t",length)
 
     print(barcode, score)
     total_score += score
