@@ -65,9 +65,6 @@ grid = [[None for _ in range(grid_size + 1)] for __ in range(grid_size + 1)]
 corner0 = 1
 cornerA = 2
 
-point_0 = corners[corner0]
-point_A = corners[cornerA]
-
 print(corners)
 
 import numpy as np
@@ -87,23 +84,49 @@ for node in history.keys():
     grid[x][y] = node
 
 
-grid = np.array(grid)
-# grid = np.flip(grid,0)
+for row in grid:
+    print(["-".join(row)])
+
+coords = {}
+
+transform_coords = {"1": (47, 30),
+                    "2": (29, 59),
+                    "3": (56, 35)}
+
+target = "2026"
+
 while True:
-    for row in grid:
-        print("-".join(row))
-
-    print(grid[47][30])
-
     for x in range(len(grid)):
-        for y in range(len(grid[1])):
-            if grid[x][y] in ["1","2","3","2026"]:
-                print(grid[x][y],x,y)
+        for y in range(len(grid[x])):
+            coords[grid[x][y]] = (x,y)
 
-    grid = np.rot90(grid)
-    input()
+    diffs = []
+
+    for t in transform_coords.keys():
+        symbol = t
+        diff = (coords[t][0] - transform_coords[t][0],
+                coords[t][1] - transform_coords[t][1])
+        print(t,diff)
+        diffs.append(diff)
+
+    print(coords[target])
+    print((coords[target][0] - diffs[0][0],
+           coords[target][1] - diffs[0][1]))
+
+    choice = input("r to rotate, f to flip, q to quit")
+    if choice == "r":
+        grid = np.rot90(grid, 1)
+    elif choice == "f":
+        grid = np.flip(grid, 0)
+    elif choice == "q":
+        break
+
+
+
 
 #need to try all 8 possible orientations (rotations, transpositions) until 1, 2, and 3 align
 # 1 = 47, 30
 # 2 = 29, 59
 # 3 = 56, 35
+
+# relationship between 1, 2 and 3 is important, not specific coordinates
