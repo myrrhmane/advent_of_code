@@ -1,0 +1,12 @@
+05 abcde 
+06 abcdea
+08 abcdeacb
+11 abcdeacbedc
+15 abcdeacbedccaed
+20 abcdeacbedccaedebcae
+26 abcdeacbedccaedebcaecdebca
+33 abcdeacbedccaedebcaecdebcaaccdebc
+41 abcdeacbedccaedebcaecdebcaaccdebcdeaccdeb
+50 abcdeacbedccaedebcaecdebcaaccdebcdeaccdebbedeaccde
+60 abcdeacbedccaedebcaecdebcaaccdebcdeaccdebbedeaccdeacbedeaccd
+71 abcdeacbedccaedebcaecdebcaaccdebcdeaccdebbedeaccdeacbedeaccdceacbedeacc
